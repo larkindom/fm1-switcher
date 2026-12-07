@@ -94,14 +94,14 @@ const EXTRAS = [{ file: 'firmware/garden-main-5e185e6.fwsc', sha256: '2e8e1cb2f9
   source: 'https://github.com/JazzyRhythmer/Jazzy', release: 'https://github.com/JazzyRhythmer/Jazzy/releases/tag/v0.1.0-beta.1', site: 'https://jazzyrhythmer.github.io/Jazzy/' } },
   { file: 'firmware/rhythmer-0.1.2-dev1.fwsc', sha256: 'e91b3976880538839fb96d3230ae0f000e8fe3355f16b6e6012176ce1f3a51ac', name: 'Rhythmer', version: '0.1.2-dev1', product: 'FM-1_748023',
   lic: 'GPL-3.0', chip: 'unknown', kind: 'groove', info: { what: 'Rhythmer: an FM-1 groovebox for building patterns, swapping drum sounds and performing break chops. Built on JIANT. Dev pre-release. Not on The Firmware Hub, so not vetted; flash-chip support unknown.', author: 'Jazzy Rhythmer',
-  source: 'https://github.com/JazzyRhythmer/Rhythmer', release: 'https://github.com/JazzyRhythmer/Rhythmer/releases/tag/v0.1.2-dev1', site: 'https://jazzyrhythmer.github.io/Rhythmer/' } },
-  { file: 'firmware/jamesos-1.0a-build2105.fwsc', sha256: 'fa6fb07ecfa0ae92a34ddd3c09b09b37308cf5f41384f4c14dd6535941a334e1', name: 'JamesOS', version: '1.0a-build2105', product: 'FM-1_9262105',
-  lic: 'GPL-3.0', chip: 'unknown', kind: 'groove', info: { what: 'JamesOS: 7-track groovebox (three instrument tracks, four drum lanes) with 24 Plaits engines, 64 presets, 64-step conditional sequencer. Alpha. "From V15" package: install from official V15; other firmwares may reject it. Not on The Firmware Hub, so not vetted; flash-chip support unknown.', author: 'Gjelly', editor: 'https://gjelly.com/JamesOS/install',
-  source: 'https://gjelly.com/JamesOS/licenses', release: 'https://gjelly.com/JamesOS', site: 'https://gjelly.com/JamesOS' } }];
+  source: 'https://github.com/JazzyRhythmer/Rhythmer', release: 'https://github.com/JazzyRhythmer/Rhythmer/releases/tag/v0.1.2-dev1', site: 'https://jazzyrhythmer.github.io/Rhythmer/' } }];
 // Firmwares that only install from their own site (licence or format keeps them out of the library): shown as cards that link out.
 const LINKS = [{ link: 'https://shrub.audio/editor/install', sha256: 'link:shrub', label: 'Shrub 1.06 beta', name: 'Shrub', lic: 'Proprietary (free)', chip: 'unknown', kind: 'synth',
   info: { what: 'Shrub: a stripped-down Serum for the FM-1 by Steve Duda (Xfer Records). Two wavetable oscillators, sub and noise, Serum filters, 100 factory presets, loads Serum 1 patches and custom wavetables; browser editor and VST3. Free, but all rights reserved by Xfer, so it is not stored here: install it from its own page (Chrome or Edge, over USB). Unconfirmed on the newer flash chip.',
-    author: 'Steve Duda (Xfer Records)', site: 'https://shrub.audio/', release: 'https://shrub.audio/editor/install' } }];
+    author: 'Steve Duda (Xfer Records)', site: 'https://shrub.audio/', release: 'https://shrub.audio/editor/install' } },
+  { link: 'https://gjelly.com/JamesOS/install', sha256: 'link:jamesos', hubId: 'jamesos', noEmu: true,   // shows a black screen in fm1-emu for now
+    card: 'fw/cards/jamesos-4322ceb6.w640.webp', label: 'JamesOS 1.0', name: 'JamesOS', lic: 'GPL-3.0', chip: 'new', kind: 'groove',
+  info: { date: '2026-12-01', what: 'JamesOS: a groovebox with three polyphonic synth tracks on all 24 Plaits engines, a four-lane drum kit, a sequencer and a song arranger. It installs from its own page: a first install replaces the bootloader, and the page asks first. Make a full backup before switching.', author: 'Aaron Grando (Gjelly)', editor: 'https://gjelly.com/editor', source: 'https://github.com/aarongrando/JamesOS', release: 'https://github.com/aarongrando/JamesOS/releases', site: 'https://gjelly.com/JamesOS' } }];
 async function addExtra(x) {
   const r = await fetch(x.file); if (!r.ok) throw new Error('download failed: HTTP ' + r.status);
   const pkg = new Uint8Array(await r.arrayBuffer());
@@ -254,7 +254,7 @@ async function render() {
     el.querySelector('.pic').append(star);
     if (m.updatedAt && Date.now() - m.updatedAt < 14 * 864e5) el.querySelector('.t').insertAdjacentHTML('beforeend', `<br><span class="badge">updated from ${esc(String(m.updatedFrom || 'older'))}</span>`);
     if (!m.hubId && m.info && /^https:\/\//.test(m.info.play || '')) row.append(Object.assign(document.createElement('a'), { textContent: '▶', title: 'Try it in its browser emulator', href: m.info.play, target: '_blank', rel: 'noopener', className: 'try' }));
-    if (m.hubId) row.append(Object.assign(document.createElement('a'), { textContent: '▶', title: 'Try it in the browser emulator (fm1-emu), no FM-1 needed', href: EMU + '?fw=' + encodeURIComponent(m.hubId), target: '_blank', rel: 'noopener', className: 'try', onclick: e => { e.preventDefault(); openEmu(m); } }));
+    if (m.hubId && !m.noEmu) row.append(Object.assign(document.createElement('a'), { textContent: '▶', title: 'Try it in the browser emulator (fm1-emu), no FM-1 needed', href: EMU + '?fw=' + encodeURIComponent(m.hubId), target: '_blank', rel: 'noopener', className: 'try', onclick: e => { e.preventDefault(); openEmu(m); } }));
     if (m.info && /^https:\/\//.test(m.info.editor || '')) row.append(Object.assign(document.createElement('a'), { textContent: '✎', title: 'Open its editor / backup tool', href: m.info.editor, target: '_blank', rel: 'noopener', className: 'try' }));
     row.append(Object.assign(document.createElement('button'), { textContent: 'ⓘ', title: 'Details', className: 'ic', onclick: () => showInfo(m) }));
     row.append(sw); $(m.chip === 'old' || m.chip === 'unknown' ? 'listOld' : 'list').append(el);
@@ -347,6 +347,7 @@ dz.ondragover = e => { e.preventDefault(); dz.classList.add('over'); }; dz.ondra
 dz.ondrop = async e => { e.preventDefault(); dz.classList.remove('over'); for (const f of e.dataTransfer.files) await importFile(f).catch(x => msg(f.name + ': ' + x.message, true)); };
 // First run: fill the library with the featured firmwares so the page is a plain picker.
 (async () => {
+  await del('fa6fb07ecfa0ae92a34ddd3c09b09b37308cf5f41384f4c14dd6535941a334e1');   // JamesOS 1.0a, once bundled here: now a link card
   await render(); renderSaves(); const have = new Set([...(await all()).map(m => m.sha256), ...removed()]), jobs = [];
   if (!have.has('7e7b6d260163cdf9d716f7fab44f19be600edeffcd390de74370b83c917fd0c6')) jobs.push(() => fetch('firmware/fm1-open-v14.json').then(r => r.json()).then(add));
   if (!have.has(STOCK_SHA)) jobs.push(() => fetch(STOCK_URL).then(r => r.arrayBuffer()).then(b => addStock(new Uint8Array(b))));
