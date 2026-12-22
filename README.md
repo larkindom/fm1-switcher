@@ -24,6 +24,9 @@ Cards from the hub have a ▶ that opens that firmware in an embedded panel (or 
 - A banner explains update mode and the hold-OCT- rescue start when no FM-1 is found or it is stuck in its update loader.
 - **Back to official V15** from a community firmware goes through the community updater, as the hub does. Not tested on hardware.
 
+## LOCAL
+[LOCAL](https://gjelly.com/LOCAL) is a generative synth by Aaron Grando. Its ▶ button opens the [browser instrument](https://gjelly.com/LOCAL/play/) and **Install ↗** opens the [LOCAL installer](https://gjelly.com/LOCAL/install). The release updates the application only, so the installer checks whether the FM-1 needs JamesOS first. Back up before installing.
+
 ## Shrub
 Shrub (Steve Duda / Xfer Records, a stripped-down Serum) has a card in the tray, but its file is not stored here: it is free with all rights reserved by Xfer. The card's **Install ↗** opens Shrub's own installer (https://shrub.audio/editor/install, Chrome or Edge over USB) in a new tab; ⓘ has the details. It sits with the unchecked firmwares because its newer-chip support is unconfirmed. `LINKS` in `app.js` holds such link-only cards.
 
