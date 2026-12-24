@@ -101,7 +101,11 @@ const EXTRAS = [{ file: 'firmware/garden-main-5e185e6.fwsc', sha256: '2e8e1cb2f9
 // Firmwares that only install from their own site (licence or format keeps them out of the library): shown as cards that link out.
 const LINKS = [{ link: 'https://shrub.audio/editor/install', sha256: 'link:shrub', label: 'Shrub 1.06 beta', name: 'Shrub', lic: 'Proprietary (free)', chip: 'unknown', kind: 'synth',
   info: { what: 'Shrub: a stripped-down Serum for the FM-1 by Steve Duda (Xfer Records). Two wavetable oscillators, sub and noise, Serum filters, 100 factory presets, loads Serum 1 patches and custom wavetables; browser editor and VST3. Free, but all rights reserved by Xfer, so it is not stored here: install it from its own page (Chrome or Edge, over USB). Unconfirmed on the newer flash chip.',
-    author: 'Steve Duda (Xfer Records)', site: 'https://shrub.audio/', release: 'https://shrub.audio/editor/install' } }];
+    author: 'Steve Duda (Xfer Records)', site: 'https://shrub.audio/', release: 'https://shrub.audio/editor/install' } },
+  // On the hub, but its factory styles are written in a second step after the firmware, which felucca.js doesn't do ("STYLES MISSING").
+  { link: 'https://charlesvestal.github.io/fm1-polly/install/', sha256: 'link:polly', label: 'Polly', name: 'Polly', lic: 'GPL-3.0', chip: 'new', kind: 'chords',
+  info: { what: 'Polly: a pocket arranger inspired by the Yamaha QY70. Pick a style, play chords and a band of eight instruments follows; songs from sections, and a General MIDI sound module over MIDI in. Install it from its own page (Chrome or Edge, over USB): that also writes its factory styles, which this switcher can\'t.',
+    author: 'Charles Vestal', play: 'https://charlesvestal.github.io/fm1-polly/emu/', source: 'https://github.com/charlesvestal/fm1-polly', site: 'https://charlesvestal.github.io/fm1-polly/', release: 'https://github.com/charlesvestal/fm1-polly/releases/latest' } }];
 async function addExtra(x) {
   const r = await fetch(x.file); if (!r.ok) throw new Error('download failed: HTTP ' + r.status);
   const pkg = new Uint8Array(await r.arrayBuffer());
