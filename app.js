@@ -99,7 +99,11 @@ const EXTRAS = [{ file: 'firmware/garden-main-5e185e6.fwsc', sha256: '2e8e1cb2f9
   lic: 'GPL-3.0', chip: 'unknown', kind: 'groove', info: { what: 'JamesOS: 7-track groovebox (three instrument tracks, four drum lanes) with 24 Plaits engines, 64 presets, 64-step conditional sequencer. Alpha. "From V15" package: install from official V15; other firmwares may reject it. Not on The Firmware Hub, so not vetted; flash-chip support unknown.', author: 'Gjelly', editor: 'https://gjelly.com/JamesOS/install',
   source: 'https://gjelly.com/JamesOS/licenses', release: 'https://gjelly.com/JamesOS', site: 'https://gjelly.com/JamesOS' } }];
 // Firmwares that only install from their own site (licence or format keeps them out of the library): shown as cards that link out.
-const LINKS = [{ link: 'https://shrub.audio/editor/install', sha256: 'link:shrub', label: 'Shrub 1.06 beta', name: 'Shrub', lic: 'Proprietary (free)', chip: 'unknown', kind: 'synth',
+const LINKS = [
+  { link: 'https://gjelly.com/LOCAL/install', sha256: 'link:local', label: 'LOCAL 1.0', name: 'LOCAL', lic: 'GPL-3.0-only', chip: 'unknown', kind: 'synth',
+    info: { date: '2026-12-22', what: 'Play a phrase and leave a gap for the band to answer. Each of four animated places has nine instruments and its own Small Music Model running on the FM-1. Back up first. The installer checks whether the FM-1 needs JamesOS before LOCAL.',
+      author: 'Aaron Grando', play: 'https://gjelly.com/LOCAL/play/', site: 'https://gjelly.com/LOCAL', source: 'https://github.com/aarongrando/LOCAL', release: 'https://github.com/aarongrando/LOCAL/releases/tag/v1.0' } },
+  { link: 'https://shrub.audio/editor/install', sha256: 'link:shrub', label: 'Shrub 1.06 beta', name: 'Shrub', lic: 'Proprietary (free)', chip: 'unknown', kind: 'synth',
   info: { what: 'Shrub: a stripped-down Serum for the FM-1 by Steve Duda (Xfer Records). Two wavetable oscillators, sub and noise, Serum filters, 100 factory presets, loads Serum 1 patches and custom wavetables; browser editor and VST3. Free, but all rights reserved by Xfer, so it is not stored here: install it from its own page (Chrome or Edge, over USB). Unconfirmed on the newer flash chip.',
     author: 'Steve Duda (Xfer Records)', site: 'https://shrub.audio/', release: 'https://shrub.audio/editor/install' } },
   // On the hub, but its factory styles are written in a second step after the firmware, which felucca.js doesn't do ("STYLES MISSING").
